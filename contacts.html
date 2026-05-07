@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Контакты</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#f5f5f0;display:flex;align-items:center;justify-content:center;min-height:100vh}
+:root{--green:#1a7a4a;--green-light:#e8f5ee;--green-hover:#155f39;--bg:#fff;--bg2:#f8f8f5;--bg3:#f5f5f0;--text:#1a1a1a;--text2:#6b6b6b;--text3:#999;--border:rgba(0,0,0,0.12);--border2:rgba(0,0,0,0.22)}
+.app-wrap{position:relative;width:960px;max-width:100vw;height:620px}
+.app{display:flex;height:620px;background:var(--bg2);border-radius:14px;border:0.5px solid var(--border);overflow:hidden;box-shadow:0 8px 40px rgba(0,0,0,0.10)}
+.sidebar{width:200px;background:var(--bg);border-right:0.5px solid var(--border);display:flex;flex-direction:column;flex-shrink:0}
+.sidebar-logo{display:flex;align-items:center;gap:8px;padding:16px;border-bottom:0.5px solid var(--border)}
+.logo-icon{width:32px;height:32px;background:var(--green);border-radius:6px;display:flex;align-items:center;justify-content:center}
+.logo-icon i{color:#fff;font-size:18px}
+.logo-text{font-size:15px;font-weight:500;color:var(--text)}
+.sidebar-nav{flex:1;padding:8px}
+.nav-item{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;cursor:pointer;font-size:14px;color:var(--text2);transition:background 0.15s;user-select:none}
+.nav-item:hover{background:var(--bg2)}
+.nav-item.active{background:var(--green-light);color:var(--green);font-weight:500}
+.nav-item i{font-size:18px;width:20px;text-align:center}
+.sidebar-footer{padding:8px;border-top:0.5px solid var(--border)}
+.main{flex:1;display:flex;flex-direction:column;min-width:0}
+.topbar{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:0.5px solid var(--border);background:var(--bg)}
+.topbar-title{font-size:15px;font-weight:500;color:var(--text);white-space:nowrap}
+.search-wrap{flex:1;position:relative;min-width:0}
+.search-wrap i{position:absolute;left:10px;top:50%;transform:translateY(-50%);color:var(--text3);font-size:16px;pointer-events:none}
+.search-input{width:100%;height:34px;padding:0 12px 0 34px;border:0.5px solid var(--border);border-radius:8px;background:var(--bg2);color:var(--text);font-size:13px;outline:none;transition:border-color 0.15s}
+.search-input:focus{border-color:var(--green)}
+.btn-filter{display:flex;align-items:center;gap:6px;height:34px;padding:0 12px;border:0.5px solid var(--border);border-radius:8px;background:transparent;color:var(--text2);font-size:13px;cursor:pointer;white-space:nowrap}
+.btn-filter:hover{background:var(--bg2)}
+.btn-filter i{font-size:16px}
+.btn-add{display:flex;align-items:center;gap:6px;height:34px;padding:0 14px;border:none;border-radius:8px;background:var(--green);color:#fff;font-size:13px;font-weight:500;cursor:pointer;white-space:nowrap}
+.btn-add:hover{background:var(--green-hover)}
+.btn-add i{font-size:16px}
+.filter-bar{display:none;padding:8px 16px;gap:8px;background:var(--bg2);border-bottom:0.5px solid var(--border);align-items:center;flex-wrap:wrap}
+.filter-bar.open{display:flex}
+.filter-label{font-size:12px;color:var(--text2)}
+.filter-select{height:30px;padding:0 8px;border:0.5px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);font-size:12px;cursor:pointer;outline:none}
+.clear-btn{margin-left:auto;font-size:12px;color:var(--green);background:none;border:none;cursor:pointer;font-weight:500}
+.table-wrap{flex:1;overflow-y:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;table-layout:fixed}
+thead{position:sticky;top:0;z-index:2;background:var(--bg)}
+th{padding:10px 12px;text-align:left;font-weight:500;font-size:12px;color:var(--text2);border-bottom:0.5px solid var(--border);white-space:nowrap;cursor:pointer;user-select:none}
+th:hover{color:var(--text)}
+th i{font-size:12px;vertical-align:middle}
+td{padding:9px 12px;border-bottom:0.5px solid var(--border);color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+tr:hover td{background:var(--bg2)}
+tr.selected td{background:var(--green-light)}
+.col-n{width:44px}.col-name{width:90px}.col-fam{width:100px}.col-year{width:90px}.col-email{width:170px}.col-phone{width:140px}.col-group{width:60px}.col-actions{width:36px}
+.badge{display:inline-flex;align-items:center;justify-content:center;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:500;background:var(--green-light);color:var(--green)}
+.dots-btn{background:none;border:none;cursor:pointer;color:var(--text3);padding:2px 4px;border-radius:4px;font-size:18px;line-height:1;display:flex;align-items:center}
+.dots-btn:hover{color:var(--text);background:var(--bg2)}
+.ctx-menu{position:fixed;background:var(--bg);border:0.5px solid var(--border2);border-radius:8px;box-shadow:0 4px 20px rgba(0,0,0,0.13);z-index:1000;min-width:150px;display:none;padding:4px}
+.ctx-menu.open{display:block}
+.ctx-item{display:flex;align-items:center;gap:8px;padding:7px 10px;font-size:13px;color:var(--text);cursor:pointer;border-radius:4px}
+.ctx-item:hover{background:var(--bg2)}
+.ctx-item.danger{color:#c0392b}
+.bottombar{display:flex;align-items:center;justify-content:space-between;padding:10px 16px;border-top:0.5px solid var(--border);background:var(--bg);flex-shrink:0}
+.total-text{font-size:13px;color:var(--text2)}
+.bottom-btns{display:flex;gap:8px}
+.btn-import{display:flex;align-items:center;gap:6px;height:32px;padding:0 12px;border:0.5px solid var(--border);border-radius:8px;background:transparent;color:var(--text2);font-size:13px;cursor:pointer}
+.btn-import:hover{background:var(--bg2)}
+.btn-export{display:flex;align-items:center;gap:6px;height:32px;padding:0 12px;border:none;border-radius:8px;background:var(--green);color:#fff;font-size:13px;cursor:pointer;font-weight:500}
+.btn-export:hover{background:var(--green-hover)}
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,0.35);display:none;align-items:center;justify-content:center;z-index:500}
+.modal-bg.open{display:flex}
+.modal{background:var(--bg);border-radius:14px;border:0.5px solid var(--border);width:400px;padding:24px;box-shadow:0 8px 40px rgba(0,0,0,0.15)}
+.modal-title{font-size:16px;font-weight:500;color:var(--text);margin-bottom:18px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form-row{margin-bottom:0}
+.form-label{font-size:12px;color:var(--text2);margin-bottom:4px;display:block}
+.form-input{width:100%;height:34px;padding:0 10px;border:0.5px solid var(--border);border-radius:8px;background:var(--bg2);color:var(--text);font-size:13px;outline:none;transition:border-color 0.15s}
+.form-input:focus{border-color:var(--green)}
+.form-full{grid-column:1/-1}
+.modal-footer{display:flex;gap:8px;justify-content:flex-end;margin-top:18px}
+.btn-cancel{height:34px;padding:0 16px;border:0.5px solid var(--border);border-radius:8px;background:transparent;color:var(--text2);font-size:13px;cursor:pointer}
+.btn-cancel:hover{background:var(--bg2)}
+.btn-save{height:34px;padding:0 16px;border:none;border-radius:8px;background:var(--green);color:#fff;font-size:13px;font-weight:500;cursor:pointer}
+.btn-save:hover{background:var(--green-hover)}
+.no-results{padding:40px;text-align:center;color:var(--text2);font-size:13px}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#1a1a1a;color:#fff;padding:10px 20px;border-radius:8px;font-size:13px;z-index:9999;opacity:0;transition:opacity 0.2s;pointer-events:none}
+.toast.show{opacity:1}
+.confirm-bg{position:fixed;inset:0;background:rgba(0,0,0,0.35);display:none;align-items:center;justify-content:center;z-index:600}
+.confirm-bg.open{display:flex}
+.confirm-box{background:var(--bg);border-radius:12px;border:0.5px solid var(--border);width:320px;padding:24px;box-shadow:0 8px 40px rgba(0,0,0,0.15)}
+.confirm-text{font-size:14px;color:var(--text);margin-bottom:20px}
+.confirm-footer{display:flex;gap:8px;justify-content:flex-end}
+.btn-confirm-cancel{height:34px;padding:0 16px;border:0.5px solid var(--border);border-radius:8px;background:transparent;color:var(--text2);font-size:13px;cursor:pointer}
+.btn-confirm-ok{height:34px;padding:0 16px;border:none;border-radius:8px;background:#c0392b;color:#fff;font-size:13px;font-weight:500;cursor:pointer}
+.btn-confirm-ok:hover{background:#a93226}
+</style>
+</head>
+<body>
+
+<div class="app-wrap">
+<div class="app">
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-icon"><i class="ti ti-table"></i></div>
+      <span class="logo-text">Контакты</span>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-item active" onclick="setNav(this,'all')"><i class="ti ti-layout-grid"></i>Все записи</div>
+      <div class="nav-item" onclick="setNav(this,'fav')"><i class="ti ti-star"></i>Избранные</div>
+      <div class="nav-item" onclick="setNav(this,'search')"><i class="ti ti-search"></i>Поиск</div>
+      <div class="nav-item" onclick="setNav(this,'import')"><i class="ti ti-upload"></i>Импорт / Экспорт</div>
+      <div class="nav-item" onclick="setNav(this,'trash')"><i class="ti ti-trash"></i>Корзина</div>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="nav-item" onclick="setNav(this,'settings')"><i class="ti ti-settings"></i>Настройки</div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="topbar">
+      <span class="topbar-title" id="topbarTitle">Все записи</span>
+      <div class="search-wrap">
+        <i class="ti ti-search"></i>
+        <input class="search-input" id="searchInput" placeholder="Поиск по имени, email, телефону..." oninput="applyFilters()">
+      </div>
+      <button class="btn-filter" onclick="toggleFilter()"><i class="ti ti-filter"></i>Фильтры</button>
+      <button class="btn-add" onclick="openAdd()"><i class="ti ti-plus"></i>Добавить</button>
+    </div>
+
+    <div class="filter-bar" id="filterBar">
+      <span class="filter-label">Группа:</span>
+      <select class="filter-select" id="groupFilter" onchange="applyFilters()">
+        <option value="">Все</option>
+        <option value="5А">5А</option>
+        <option value="5Б">5Б</option>
+        <option value="6А">6А</option>
+        <option value="6Б">6Б</option>
+      </select>
+      <span class="filter-label">Год рождения:</span>
+      <select class="filter-select" id="yearFilter" onchange="applyFilters()">
+        <option value="">Все</option>
+        <option value="2009">2009</option>
+        <option value="2010">2010</option>
+        <option value="2011">2011</option>
+      </select>
+      <button class="clear-btn" onclick="clearFilters()">Сбросить</button>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th class="col-n" onclick="sortBy('id')">№ <i class="ti ti-selector"></i></th>
+            <th class="col-name" onclick="sortBy('name')">Имя <i class="ti ti-selector"></i></th>
+            <th class="col-fam" onclick="sortBy('surname')">Фамилия <i class="ti ti-selector"></i></th>
+            <th class="col-year" onclick="sortBy('year')">Год рождения <i class="ti ti-selector"></i></th>
+            <th class="col-email" onclick="sortBy('email')">Email <i class="ti ti-selector"></i></th>
+            <th class="col-phone" onclick="sortBy('phone')">Телефон <i class="ti ti-selector"></i></th>
+            <th class="col-group" onclick="sortBy('group')">Группа <i class="ti ti-selector"></i></th>
+            <th class="col-actions"></th>
+          </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+      <div class="no-results" id="noResults" style="display:none">Ничего не найдено</div>
+    </div>
+
+    <div class="bottombar">
+      <span class="total-text" id="totalText">Всего записей: 0</span>
+      <div class="bottom-btns">
+        <button class="btn-import" onclick="triggerImport()"><i class="ti ti-upload"></i>Импорт Excel</button>
+        <button class="btn-export" onclick="exportCsv()"><i class="ti ti-download"></i>Экспорт Excel</button>
+      </div>
+    </div>
+  </main>
+</div>
+
+<div class="modal-bg" id="modalBg" onclick="closeModal(event)">
+  <div class="modal" onclick="event.stopPropagation()">
+    <div class="modal-title" id="modalTitle">Добавить контакт</div>
+    <div class="form-grid">
+      <div class="form-row"><label class="form-label">Имя</label><input class="form-input" id="fName"></div>
+      <div class="form-row"><label class="form-label">Фамилия</label><input class="form-input" id="fSurname"></div>
+      <div class="form-row"><label class="form-label">Год рождения</label><input class="form-input" id="fYear" type="number" min="1990" max="2020"></div>
+      <div class="form-row"><label class="form-label">Группа</label><input class="form-input" id="fGroup" placeholder="5А"></div>
+      <div class="form-row form-full"><label class="form-label">Email</label><input class="form-input" id="fEmail" type="email"></div>
+      <div class="form-row form-full"><label class="form-label">Телефон</label><input class="form-input" id="fPhone" placeholder="+7 900 000-00-00"></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-cancel" onclick="closeModal()">Отмена</button>
+      <button class="btn-save" onclick="saveContact()">Сохранить</button>
+    </div>
+  </div>
+</div>
+
+<div class="ctx-menu" id="ctxMenu">
+  <div class="ctx-item" onclick="ctxEdit()"><i class="ti ti-edit"></i>Редактировать</div>
+  <div class="ctx-item" onclick="ctxFav()"><i class="ti ti-star"></i>В избранное</div>
+  <div class="ctx-item danger" onclick="ctxDelete()"><i class="ti ti-trash"></i>Удалить</div>
+</div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<div class="confirm-bg" id="confirmBg">
+  <div class="confirm-box">
+    <div class="confirm-text">Удалить этот контакт? Действие нельзя отменить.</div>
+    <div class="confirm-footer">
+      <button class="btn-confirm-cancel" onclick="closeConfirm()">Отмена</button>
+      <button class="btn-confirm-ok" onclick="doDelete()">Удалить</button>
+    </div>
+  </div>
+</div>
+
+<script>
+let contacts=[
+  {id:1,name:'Анна',surname:'Смирнова',year:2010,email:'anna.smirnova@mail.ru',phone:'+7 912 345-67-89',group:'5А',fav:false},
+  {id:2,name:'Иван',surname:'Петров',year:2009,email:'ivan.petrov@mail.ru',phone:'+7 921 456-78-90',group:'5Б',fav:false},
+  {id:3,name:'Мария',surname:'Кузнецова',year:2011,email:'m.kuznetsova@mail.ru',phone:'+7 903 123-45-67',group:'6А',fav:false},
+  {id:4,name:'Дмитрий',surname:'Ковалёв',year:2010,email:'d.kovalev@mail.ru',phone:'+7 905 234-56-78',group:'5А',fav:false},
+  {id:5,name:'Екатерина',surname:'Соколова',year:2009,email:'e.sokolova@mail.ru',phone:'+7 911 567-89-01',group:'5Б',fav:false},
+  {id:6,name:'Алексей',surname:'Новиков',year:2011,email:'a.novikov@mail.ru',phone:'+7 922 678-90-12',group:'6Б',fav:false},
+  {id:7,name:'София',surname:'Лебедева',year:2010,email:'sofia.lebedeva@mail.ru',phone:'+7 906 345-67-89',group:'5А',fav:false},
+  {id:8,name:'Артём',surname:'Морозов',year:2009,email:'a.morozov@mail.ru',phone:'+7 915 789-01-23',group:'5Б',fav:false},
+  {id:9,name:'Полина',surname:'Волкова',year:2011,email:'p.volkova@mail.ru',phone:'+7 909 111-22-33',group:'6А',fav:false},
+  {id:10,name:'Глеб',surname:'Васильев',year:2010,email:'g.vasilev@mail.ru',phone:'+7 900 222-33-44',group:'5А',fav:false},
+  {id:11,name:'Виктория',surname:'Зайцева',year:2009,email:'v.zaitseva@mail.ru',phone:'+7 912 333-44-55',group:'5Б',fav:false},
+  {id:12,name:'Кирилл',surname:'Попов',year:2011,email:'k.popov@mail.ru',phone:'+7 903 444-55-66',group:'6А',fav:false},
+  {id:13,name:'Наталья',surname:'Козлова',year:2010,email:'n.kozlova@mail.ru',phone:'+7 915 555-66-77',group:'5А',fav:false},
+  {id:14,name:'Максим',surname:'Орлов',year:2009,email:'m.orlov@mail.ru',phone:'+7 921 666-77-88',group:'5Б',fav:false},
+  {id:15,name:'Ирина',surname:'Соловьёва',year:2011,email:'i.solovyova@mail.ru',phone:'+7 906 777-88-99',group:'6Б',fav:false},
+];
+let nextId=16,sortKey='id',sortDir=1,editId=null,ctxId=null,currentView='all';
+
+function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2000);}
+
+function setNav(el,view){
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  el.classList.add('active');
+  currentView=view;
+  document.getElementById('topbarTitle').textContent=el.textContent.trim();
+  document.getElementById('searchInput').value='';
+  applyFilters();
+}
+
+function getFiltered(){
+  const q=document.getElementById('searchInput').value.toLowerCase();
+  const g=document.getElementById('groupFilter').value;
+  const y=document.getElementById('yearFilter').value;
+  let data=contacts.slice();
+  if(currentView==='fav') data=data.filter(c=>c.fav);
+  else if(currentView==='trash') return [];
+  if(q) data=data.filter(c=>(c.name+' '+c.surname+' '+c.email+' '+c.phone).toLowerCase().includes(q));
+  if(g) data=data.filter(c=>c.group===g);
+  if(y) data=data.filter(c=>c.year===parseInt(y));
+  data.sort((a,b)=>{
+    let va=a[sortKey],vb=b[sortKey];
+    return typeof va==='string'?sortDir*va.localeCompare(vb,'ru'):sortDir*(va-vb);
+  });
+  return data;
+}
+
+function render(){
+  const data=getFiltered();
+  const tbody=document.getElementById('tableBody');
+  document.getElementById('totalText').textContent='Всего записей: '+contacts.length;
+  document.getElementById('noResults').style.display=data.length?'none':'block';
+  tbody.innerHTML=data.map((c,i)=>`
+    <tr onclick="selRow(${c.id})">
+      <td>${i+1}</td>
+      <td>${c.name}</td>
+      <td>${c.surname}</td>
+      <td>${c.year}</td>
+      <td title="${c.email}">${c.email}</td>
+      <td>${c.phone}</td>
+      <td><span class="badge">${c.group}</span></td>
+      <td><button class="dots-btn" onclick="openCtx(event,${c.id})" title="Действия">⋮</button></td>
+    </tr>`).join('');
+}
+
+function selRow(id){
+  document.querySelectorAll('#tableBody tr').forEach(r=>r.classList.remove('selected'));
+  const data=getFiltered();
+  const idx=data.findIndex(c=>c.id===id);
+  if(idx>=0) document.querySelectorAll('#tableBody tr')[idx].classList.add('selected');
+}
+
+function sortBy(key){sortKey===key?sortDir*=-1:(sortDir=1,sortKey=key);render();}
+function applyFilters(){render();}
+function toggleFilter(){document.getElementById('filterBar').classList.toggle('open');}
+function clearFilters(){document.getElementById('groupFilter').value='';document.getElementById('yearFilter').value='';document.getElementById('searchInput').value='';render();}
+
+function openAdd(){editId=null;clearForm();document.getElementById('modalTitle').textContent='Добавить контакт';document.getElementById('modalBg').classList.add('open');setTimeout(()=>document.getElementById('fName').focus(),50);}
+function openEdit(c){editId=c.id;document.getElementById('modalTitle').textContent='Редактировать контакт';document.getElementById('fName').value=c.name;document.getElementById('fSurname').value=c.surname;document.getElementById('fYear').value=c.year;document.getElementById('fGroup').value=c.group;document.getElementById('fEmail').value=c.email;document.getElementById('fPhone').value=c.phone;document.getElementById('modalBg').classList.add('open');}
+function clearForm(){['fName','fSurname','fYear','fGroup','fEmail','fPhone'].forEach(id=>document.getElementById(id).value='');}
+function closeModal(e){if(!e||e.target===document.getElementById('modalBg'))document.getElementById('modalBg').classList.remove('open');}
+
+function saveContact(){
+  const name=document.getElementById('fName').value.trim();
+  const surname=document.getElementById('fSurname').value.trim();
+  const year=parseInt(document.getElementById('fYear').value)||2010;
+  const group=document.getElementById('fGroup').value.trim()||'—';
+  const email=document.getElementById('fEmail').value.trim();
+  const phone=document.getElementById('fPhone').value.trim();
+  if(!name||!surname){showToast('Введите имя и фамилию');return;}
+  if(editId){
+    const c=contacts.find(x=>x.id===editId);
+    if(c) Object.assign(c,{name,surname,year,group,email,phone});
+    showToast('Контакт обновлён');
+  } else {
+    contacts.push({id:nextId++,name,surname,year,email,phone,group,fav:false});
+    showToast('Контакт добавлен');
+  }
+  closeModal();render();
+}
+
+function openCtx(e,id){
+  e.stopPropagation();ctxId=id;
+  const menu=document.getElementById('ctxMenu');
+  const rect=e.currentTarget.getBoundingClientRect();
+  menu.style.top=(rect.bottom+4)+'px';
+  menu.style.left=(rect.left-120)+'px';
+  menu.classList.add('open');
+}
+function ctxEdit(){const c=contacts.find(x=>x.id===ctxId);if(c)openEdit(c);document.getElementById('ctxMenu').classList.remove('open');}
+function ctxFav(){const c=contacts.find(x=>x.id===ctxId);if(c){c.fav=!c.fav;showToast(c.fav?'Добавлено в избранное':'Убрано из избранного');}document.getElementById('ctxMenu').classList.remove('open');render();}
+function ctxDelete(){document.getElementById('ctxMenu').classList.remove('open');document.getElementById('confirmBg').classList.add('open');}
+function closeConfirm(){document.getElementById('confirmBg').classList.remove('open');}
+function doDelete(){contacts=contacts.filter(x=>x.id!==ctxId);closeConfirm();render();showToast('Контакт удалён');}
+
+document.addEventListener('click',()=>document.getElementById('ctxMenu').classList.remove('open'));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
+
+function exportCsv(){
+  const rows=[['№','Имя','Фамилия','Год','Email','Телефон','Группа'],...getFiltered().map((c,i)=>[i+1,c.name,c.surname,c.year,c.email,c.phone,c.group])];
+  const csv=rows.map(r=>r.join(',')).join('\n');
+  const a=document.createElement('a');a.href='data:text/csv;charset=utf-8,\uFEFF'+encodeURIComponent(csv);a.download='contacts.csv';a.click();
+  showToast('Файл скачан');
+}
+
+function triggerImport(){
+  const inp=document.createElement('input');inp.type='file';inp.accept='.csv';
+  inp.onchange=e=>{
+    const f=e.target.files[0];if(!f)return;
+    const reader=new FileReader();
+    reader.onload=ev=>{
+      const lines=ev.target.result.split('\n').slice(1);
+      let count=0;
+      lines.forEach(l=>{
+        const p=l.split(',');
+        if(p.length>=6&&p[1]&&p[2]){contacts.push({id:nextId++,name:p[1].trim(),surname:p[2].trim(),year:parseInt(p[3])||2010,email:p[4]?.trim()||'',phone:p[5]?.trim()||'',group:p[6]?.trim()||'—',fav:false});count++;}
+      });
+      render();showToast('Импортировано: '+count);
+    };
+    reader.readAsText(f,'utf-8');
+  };
+  inp.click();
+}
+
+render();
+</script>
+</body>
+</html>
